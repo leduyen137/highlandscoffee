@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlands Coffee - Convenient Canned Milk Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #b31f24; /* Highlands Red */
+            --primary-dark: #801215;
+            --accent-color: #e8b066; /* Light Gold / Milk Coffee Cream */
+            --bg-light: #fbf9f4; /* Premium Linen Paper Cream */
+            --text-color: #333333;
+            --text-light: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header / Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-nav-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .cta-nav-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 75px;
+            padding: 80px 20px;
+            background: linear-gradient(135px, #801215 0%, #b31f24 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1974&auto=format&fit=crop') center/cover;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge-summer {
+            background-color: var(--accent-color);
+            color: var(--primary-dark);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .img-placeholder-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 40px 20px;
+            margin: 30px auto;
+            max-width: 500px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .img-placeholder-box i {
+            font-size: 48px;
+            color: var(--accent-color);
+        }
+
+        /* Flash Sale Countdown Section */
+        .flash-sale-bar {
+            background-color: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-radius: 15px;
+            max-width: 900px;
+            margin: -40px auto 60px;
+            padding: 30px;
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .flash-sale-bar {
+                grid-template-columns: 1fr;
+                margin: -20px 20px 40px;
+                text-align: center;
+            }
+            .countdown-timer { justify-content: center; }
+        }
+
+        .flash-sale-info h3 {
+            color: var(--primary-color);
+            font-size: 22px;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .flash-sale-info p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .countdown-timer {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        .time-box {
+            background-color: var(--primary-color);
+            color: white;
+            min-width: 75px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .time-box label {
+            font-size: 11px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            font-weight: 600;
+        }
+
+        /* Storytelling Section */
+        .story-section {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .story-section { grid-template-columns: 1fr; gap: 30px; }
+        }
+
+        .story-content h2 {
+            color: var(--primary-color);
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .story-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0;
+            width: 60px; height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .story-content em {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 20px;
+            line-height: 1.45;
+        }
+
+        .story-content p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 15px;
+            text-align: justify;
+        }
+
+        /* Product Highlights / Core values */
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid { grid-template-columns: 1fr; }
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-bottom: 4px solid transparent;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .feature-card i {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Deals / Combos Section */
+        .deals-section {
+            background-color: #f3eee2;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .deals-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .combos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .combos-grid { grid-template-columns: 1fr; }
+        }
+
+        .combo-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(179,31,36,0.1);
+        }
+
+        .combo-badge {
+            position: absolute;
+            top: 20px; left: -35px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 35px;
+            transform: rotate(-45deg);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .combo-card h4 {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .combo-details {
+            margin: 20px 0;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .combo-gift {
+            color: #2e7d32;
+            margin-top: 5px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .price-tag {
+            font-size: 32px;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .price-tag span {
+            font-size: 14px;
+            color: var(--text-light);
+            text-decoration: line-through;
+            font-weight: 400;
+            margin-left: 10px;
+        }
+
+        .btn-order {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-order:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 5px 15px rgba(179,31,36,0.3);
+        }
+
+        /* Order Form Section */
+        .order-section {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .order-section h3 {
+            text-align: center;
+            font-size: 24px;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(179,31,36,0.1);
+        }
+
+        /* Terms & Footer */
+        footer {
+            background-color: #2b2b2b;
+            color: #ccc;
+            padding: 40px 20px;
+            font-size: 14px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container { grid-template-columns: 1fr; }
+        }
+
+        .footer-info h5, .footer-terms h5 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-terms ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        .footer-terms li {
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-placeholder">
+                <i class="fa-solid fa-mug-hot"></i> HIGHLANDS COFFEE
+            </div>
+            <a href="#order-form" class="cta-nav-btn">Order Now</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <span class="badge-summer">SUMMER SALES • BOLD VIETNAMESE TASTE</span>
+            <h1>New Canned Milk Coffee<br>Ready Anytime, Anywhere</h1>
+            <p>Chill vibes - Beat the heat! Enjoy the rich, authentic taste of signature Highlands Coffee instantly at home, school, or the office.</p>
+            
+            <div class="img-placeholder-box">
+                <i class="fa-regular fa-image"></i>
+                <p><strong>[Product Image Area]</strong><br>Tip: Insert the absolute link to your product image here (e.g., 6-can pack or ice-chilled can).</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="flash-sale-bar">
+        <div class="flash-sale-info">
+            <h3><i class="fa-solid fa-bolt"></i> Exclusive Flash Sale</h3>
+            <p>Valid only on <strong>June 28, 2026</strong>. Limited quantity available!</p>
+        </div>
+        <div class="countdown-timer" id="timer">
+            <div class="time-box">
+                <span id="hours">00</span>
+                <label>Hrs</label>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <label>Mins</label>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <label>Secs</label>
+            </div>
+        </div>
+    </div>
+
+    <section class="story-section">
+        <div class="img-placeholder-box" style="height: 100%; min-height: 300px; margin: 0; color: #333; background: #fff; border: 2px dashed #ccc;">
+            <i class="fa-solid fa-seedling" style="color: #2e7d32;"></i>
+            <p style="text-align: center;"><strong>[Authentic Coffee Heritage Image]</strong><br>Tip: Place your coffee bean harvesting or phin drip art image here.</p>
+        </div>
+        <div class="story-content">
+            <h2>Instant Morning Energy Kick</h2>
+            <em>"We deeply understand that your busy mornings demand a prompt energy boost to kickstart an absolute productive day."</em>
+            <p>Driven by the ultimate mission to combine exceptional convenience with the uncompromised rich flavor of authentic coffee, Highlands Coffee proudly packs premium coffee beans from Vietnam's Central Highlands into our new canned innovation.</p>
+            <p>Say goodbye to the time-consuming process of waiting for a traditional phin filter to drip, and skip the morning commute in the harsh summer heat. Simply pop open the can to unleash an intense, aromatic wave of pure alertness, ready to power you through every single checklist on your daily agenda.</p>
+        </div>
+    </section>
+
+    <section class="features-grid">
+        <div class="feature-card">
+            <i class="fa-solid fa-clock"></i>
+            <h4>Utmost Convenience</h4>
+            <p>No brewing required. Just pull the tab on the 235ml can to enjoy your favorite coffee flavors on the go.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-snowflake"></i>
+            <h4>Best Served Chilled</h4>
+            <p>Perfectly optimized for chilling in the fridge or pouring over ice to completely beat the summer heat waves.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-bolt-lightning"></i>
+            <h4>Instant Alertness</h4>
+            <p>A flawless blend of premium beans providing a sustainable energy flow for heavy work and study sessions.</p>
+        </div>
+    </section>
+
+    <section class="deals-section">
+        <div class="deals-container">
+            <h3 class="section-title">Great Summer Deals</h3>
+            <div class="combos-grid">
+                
+                <div class="combo-card">
+                    <span class="combo-badge">Best Seller</span>
+                    <div>
+                        <h4>Cool Summer Combo 1</h4>
+                        <p class="combo-details">Buy 2 Cans of Highlands Milk Coffee</p>
+                        <p class="combo-gift"><i class="fa-solid fa-gift"></i> Get 1 Free Highlands Reusable Straw + canvas pouch</p>
+                    </div>
+                    <div>
+                        <div class="price-tag">29,000 VND <span>38,000đ</span></div>
+                        <a href="#order-form" class="btn-order" onclick="selectCombo('Combo 1')">Select Deal</a>
+                    </div>
+                </div>
+
+                <div class="combo-card">
+                    <span class="combo-badge">Best Value</span>
+                    <div>
+                        <h4>Cool Summer Combo 2</h4>
+                        <p class="combo-details">Buy 3 Cans of Highlands Milk Coffee</p>
+                        <p class="combo-gift"><i class="fa-solid fa-gift"></i> Get 1 Free Artistic Highlands Ceramic Coaster</p>
+                    </div>
+                    <div>
+                        <div class="price-tag">44,000 VND <span>57,000đ</span></div>
+                        <a href="#order-form" class="btn-order" onclick="selectCombo('Combo 2')">Select Deal</a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <p style="color: var(--text-light); font-weight: 600;">Bulk Discounts: Buy 1 Pack (6 cans) get 10% OFF | Buy 2 Packs get 20% OFF!</p>
+        </div>
+    </section>
+
+    <section class="order-section" id="order-form">
+        <h3>Claim Your Flash Sale Offer</h3>
+        <form action="#" method="POST" onsubmit="alert('Thank you for your order! Highlands Coffee will contact you within 15 minutes to confirm your shipping details.'); return false;">
+            <div class="form-group">
+                <label for="combo">Select Promo Deal *</label>
+                <select id="combo" required>
+                    <option value="">-- Please select your package --</option>
+                    <option value="combo1">Cool Summer Combo 1 - 29,000 VND (2 Cans + Free Straw)</option>
+                    <option value="combo2">Cool Summer Combo 2 - 44,000 VND (3 Cans + Free Ceramic Coaster)</option>
+                    <option value="1pack">Buy 1 Pack (6 Cans) - 10% OFF</option>
+                    <option value="2packs">Buy 2 Packs (12 Cans) - 20% OFF</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" placeholder="E.g., John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" placeholder="E.g., 0901234567" required>
+            </div>
+            <div class="form-group">
+                <label for="address">Delivery Address *</label>
+                <textarea id="address" rows="3" placeholder="Please include house number, street name, ward, and district..." required></textarea>
+            </div>
+            <button type="submit" class="btn-order" style="padding: 15px;">Confirm Order Now</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h5>Product Information</h5>
+                <p>Highlands Milk Coffee Can 235ml. <br>Ingredients: Water, milk, sugar, pure coffee essence (≥3%), natural coffee flavor, stabilizer (INS 500(ii)), caramel color. Store in a cool, dry place. Best served chilled.</p>
+                <p style="margin-top: 15px;"><i class="fa-solid fa-phone"></i> Hotline Support: 1900 1755</p>
+            </div>
+            <div class="footer-terms">
+                <h5>Terms & Conditions</h5>
+                <ul>
+                    <li>This promotional program is valid only on June 28, 2026.</li>
+                    <li>Cannot be combined with other ongoing store discounts or promotions.</li>
+                    <li>Limited premium gift quantities; deals might end earlier than announced.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Highlands Coffee. All rights and trademarks belong to Highlands Coffee Vietnam.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Set exact countdown target to the end of June 28, 2026
+        const targetDate = new Date("June 28, 2026 23:59:59").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Time math formulas
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Output values into HTML
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+
+            // Handle expired timer state
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("timer").innerHTML = "PROMOTION EXPIRED";
+            }
+        }, 1000);
+
+        // Auto selection function when pressing buttons
+        function selectCombo(comboName) {
+            const selectElement = document.getElementById("combo");
+            if(comboName.includes("Combo 1")) {
+                selectElement.value = "combo1";
+            } else if(comboName.includes("Combo 2")) {
+                selectElement.value = "combo2";
+            }
+        }
+    </script>
+</body>
+</html>
